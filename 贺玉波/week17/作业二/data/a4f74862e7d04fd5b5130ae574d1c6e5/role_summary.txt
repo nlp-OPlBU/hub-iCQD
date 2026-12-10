@@ -1,0 +1,1 @@
+面向联想China Geo、CTO Organization的应届AI Agent开发岗位，工作地点北京/深圳。岗位聚焦Agent Runtime、任务规划、工具调用、上下文与记忆管理、多Agent协同、工作流编排、结构化输出与异步任务处理；同时建设Agent工具生态与Skill体系，连接搜索、知识库、业务系统及外部服务，并与产品、算法、架构团队协作，推动AI Agent能力稳定、高质量、可扩展落地。

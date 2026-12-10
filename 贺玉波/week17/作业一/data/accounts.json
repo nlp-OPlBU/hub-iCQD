@@ -1,0 +1,69 @@
+[
+  {
+    "user_id": "u_1001",
+    "nickname": "星野用户1001",
+    "phone": "138****0001",
+    "member_level": "黄金会员",
+    "growth_value": 8600,
+    "next_level": "铂金会员（需 10000 成长值）",
+    "points": 2860,
+    "login": {"status": "正常", "last_login_days_ago": 1, "device": "iPhone 15"},
+    "coupons": [
+      {
+        "coupon_id": "CP1",
+        "name": "耳机品类券 满800减100",
+        "rule": "仅限 P1003，不可与同类目满减叠加",
+        "expires_at": "2026-12-15"
+      },
+      {
+        "coupon_id": "CP2",
+        "name": "店铺券 满200减20",
+        "rule": "可与品类满减叠加，单笔限用 1 张",
+        "expires_at": "2026-12-20"
+      }
+    ],
+    "addresses": [
+      {
+        "address_id": "AD1",
+        "receiver": "贺先生",
+        "phone": "138****0001",
+        "detail": "北京市海淀区中关村大街 27 号 3 号楼 502",
+        "is_default": true
+      },
+      {
+        "address_id": "AD2",
+        "receiver": "贺先生",
+        "phone": "138****0001",
+        "detail": "上海市浦东新区张江路 88 号",
+        "is_default": false
+      }
+    ]
+  },
+  {
+    "user_id": "u_1002",
+    "nickname": "星野用户1002",
+    "phone": "139****0002",
+    "member_level": "普通会员",
+    "growth_value": 1200,
+    "next_level": "白银会员（需 3000 成长值）",
+    "points": 320,
+    "login": {"status": "正常", "last_login_days_ago": 3, "device": "Xiaomi 14"},
+    "coupons": [
+      {
+        "coupon_id": "CP3",
+        "name": "显示器以旧换新补贴 100",
+        "rule": "限 P1005，需先完成旧机估价",
+        "expires_at": "2026-12-20"
+      }
+    ],
+    "addresses": [
+      {
+        "address_id": "AD3",
+        "receiver": "王女士",
+        "phone": "139****0002",
+        "detail": "上海市浦东新区张江路 88 号",
+        "is_default": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "session_id": "c99f9d10c16546a5adcd3b84ec114066",
+  "created_at": "2026-12-05T04:27:19+00:00",
+  "updated_at": "2026-12-05T04:43:47+00:00",
+  "status": "completed",
+  "title": "Agent开发工程师",
+  "role_summary": "本方案面向联想AI Agent开发工程师应届生岗位，重点考察候选人对Agent工作流、工具调用、RAG检索、上下文与记忆、任务规划、多Agent协同、Runtime与工程化后端等核心能力的理解，并结合其新能源汽车故障检测Agent、动物医学公共服务平台等项目经历校准追问深度。整体难度为中等：基础题要求概念清晰、表达准确；中等题结合典型工程实践；进阶题关注复杂场景下的方案权衡、可靠性与可维护性。",
+  "technical_question_count": 10,
+  "nontechnical_question_count": 3,
+  "difficulty": "medium",
+  "question_count": 13,
+  "turn_count": 39,
+  "started_at": "2026-12-05T04:27:48+00:00",
+  "prepared_at": "2026-12-05T04:27:48+00:00",
+  "ended_at": "2026-12-05T04:43:39+00:00",
+  "report_generated_at": "2026-12-05T04:43:47+00:00",
+  "duration_seconds": 950.1,
+  "close_reason": "client",
+  "usage": {},
+  "overall_score": 55,
+  "report_available": true
+}

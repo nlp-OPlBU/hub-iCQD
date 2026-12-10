@@ -1,0 +1,51 @@
+[
+  {
+    "payment_id": "PAY20261128001",
+    "order_id": "O2026112800001",
+    "method": "微信支付",
+    "amount": 369,
+    "status": "支付成功",
+    "paid_days_ago": 11,
+    "invoice_status": "未开票"
+  },
+  {
+    "payment_id": "PAY20261123002",
+    "order_id": "O2026112300002",
+    "method": "支付宝",
+    "amount": 899,
+    "status": "支付成功",
+    "paid_days_ago": 16,
+    "invoice_status": "已开票",
+    "invoice_type": "电子普通发票"
+  },
+  {
+    "payment_id": "PAY20261205003",
+    "order_id": "O2026120500003",
+    "method": "银行卡（招商银行）",
+    "amount": 1499,
+    "status": "支付成功",
+    "paid_days_ago": 4,
+    "invoice_status": "未开票",
+    "note": "用户反馈疑似重复扣款"
+  },
+  {
+    "payment_id": "PAY20261205004",
+    "order_id": "O2026120500003",
+    "method": "银行卡（招商银行）",
+    "amount": 1499,
+    "status": "支付成功",
+    "paid_days_ago": 4,
+    "invoice_status": "未开票",
+    "note": "疑似重复扣款流水，已提交财务核实（核查单 FN20261205）"
+  },
+  {
+    "payment_id": "PAY20261207005",
+    "order_id": "O2026120700005",
+    "method": "微信支付",
+    "amount": 999,
+    "status": "已退款",
+    "paid_days_ago": 2,
+    "refund_days_ago": 1,
+    "invoice_status": "未开票"
+  }
+]

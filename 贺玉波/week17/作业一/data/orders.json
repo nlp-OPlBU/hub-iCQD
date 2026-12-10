@@ -1,0 +1,67 @@
+[
+  {
+    "order_id": "O2026112800001",
+    "user": "u_1001",
+    "product_id": "P1001",
+    "quantity": 1,
+    "amount": 369,
+    "status": "shipped",
+    "paid_days_ago": 11,
+    "shipped_days_ago": 9,
+    "tracking_no": "SF1234567890",
+    "address": "北京市海淀区中关村大街 27 号 3 号楼 502",
+    "note": "使用键盘品类满减 30 元"
+  },
+  {
+    "order_id": "O2026112300002",
+    "user": "u_1001",
+    "product_id": "P1003",
+    "quantity": 1,
+    "amount": 899,
+    "status": "delivered",
+    "paid_days_ago": 16,
+    "shipped_days_ago": 14,
+    "delivered_days_ago": 9,
+    "tracking_no": "YT9988776655",
+    "address": "北京市海淀区中关村大街 27 号 3 号楼 502",
+    "note": "签收 9 天，无理由退货窗口已过"
+  },
+  {
+    "order_id": "O2026120500003",
+    "user": "u_1002",
+    "product_id": "P1005",
+    "quantity": 1,
+    "amount": 1499,
+    "status": "pending_shipment",
+    "paid_days_ago": 4,
+    "tracking_no": "",
+    "address": "上海市浦东新区张江路 88 号",
+    "note": "已付款待发货，可改地址"
+  },
+  {
+    "order_id": "O2026120200004",
+    "user": "u_1001",
+    "product_id": "P1002",
+    "quantity": 1,
+    "amount": 699,
+    "status": "delivered",
+    "paid_days_ago": 7,
+    "shipped_days_ago": 6,
+    "delivered_days_ago": 3,
+    "tracking_no": "JD5566778899",
+    "address": "北京市海淀区中关村大街 27 号 3 号楼 502",
+    "note": "签收 3 天，在七天无理由窗口内"
+  },
+  {
+    "order_id": "O2026120700005",
+    "user": "u_1003",
+    "product_id": "P1006",
+    "quantity": 1,
+    "amount": 999,
+    "status": "cancelled",
+    "paid_days_ago": 2,
+    "tracking_no": "",
+    "address": "广州市天河区体育西路 12 号",
+    "note": "用户已取消，款项原路退回中"
+  }
+]
