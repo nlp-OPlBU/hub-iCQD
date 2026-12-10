@@ -1,0 +1,189 @@
+{
+  "overall_score": 25.1,
+  "model_overall_score": 27.2,
+  "dimension_scores": [
+    {
+      "dimension": "岗位匹配度",
+      "score": 37.6
+    },
+    {
+      "dimension": "专业能力",
+      "score": 28.8
+    },
+    {
+      "dimension": "项目事实证据",
+      "score": 7.2
+    },
+    {
+      "dimension": "回答结构",
+      "score": 9.7
+    },
+    {
+      "dimension": "表达清晰度",
+      "score": 42.1
+    }
+  ],
+  "question_results": [
+    {
+      "question": "你简历中的“新能源汽车故障检测 Agent”与岗位高度相关。请按“整体架构—核心流程—技术选型—你的贡献—结果”说明：这个RAG与Agent原型是如何实现的？为什么采用LangGraph组织补问、工具执行和转人工？MCP工具调用、SQLite checkpoint恢复、FastAPI/Pydantic契约分别解决什么问题，若不用这些方案你会如何替代或权衡？你个人主要负责哪些部分，最终指标和验证结果如何？",
+      "category": "technical",
+      "status": "partial",
+      "score": 35.4
+    },
+    {
+      "question": "假设需要为一个面向企业知识库和业务系统的AI Agent设计Runtime，支持任务规划、工具调用、上下文管理、记忆和失败恢复。请描述你会如何划分模块和状态，如何做任务调度与重试，如何控制上下文长度和记忆读写，以及如何保证结构化输出和异步执行的可靠性。",
+      "category": "technical",
+      "status": "unanswered",
+      "score": null
+    },
+    {
+      "question": "Agent要接入搜索、知识库、业务系统及外部服务。请设计一套可扩展、可治理的Skill/工具接入方案，说明工具描述、参数校验、权限、限流和审计如何做，并讨论工具版本升级或失败时如何避免Agent误用。",
+      "category": "technical",
+      "status": "unanswered",
+      "score": null
+    },
+    {
+      "question": "AI Agent项目通常需要产品、算法、架构、后端多方协作。请讲一次你在项目交付中遇到需求、方案或排期分歧的经历：你如何理解各方诉求、如何沟通并推动达成一致？如果最终没有按你的建议执行，你会怎么做？",
+      "category": "non_technical",
+      "status": "not_asked",
+      "score": null
+    }
+  ],
+  "jev": {
+    "available": true,
+    "partial": false,
+    "model": "decision-model",
+    "request_id": "ca38d3b2-a6ee-90d3-8c0f-b58faaf120e6",
+    "request_ids": [
+      "ca38d3b2-a6ee-90d3-8c0f-b58faaf120e6",
+      "a2031543-1f2c-9723-a312-529eb4ab2d94"
+    ],
+    "scores": {
+      "overall": {
+        "score": 27.2,
+        "confidence": 0.6385,
+        "probabilities": {
+          "0": 0.17339617013931274,
+          "1": 0.5761078000068665,
+          "2": 0.24068720638751984,
+          "3": 0.009660649113357067,
+          "4": 0.00014820504293311387
+        }
+      },
+      "job_match": {
+        "score": 37.6,
+        "confidence": 0.5595,
+        "probabilities": {
+          "0": 0.07410513609647751,
+          "1": 0.3649214506149292,
+          "2": 0.5459461808204651,
+          "3": 0.01460167858749628,
+          "4": 0.00042550513171590865
+        }
+      },
+      "professional_skill": {
+        "score": 28.8,
+        "confidence": 0.804,
+        "probabilities": {
+          "0": 0.04110267385840416,
+          "1": 0.7732898592948914,
+          "2": 0.17773555219173431,
+          "3": 0.007297878619283438,
+          "4": 0.0005740442429669201
+        }
+      },
+      "evidence": {
+        "score": 7.2,
+        "confidence": 0.7592,
+        "probabilities": {
+          "0": 0.7384592890739441,
+          "1": 0.23567789793014526,
+          "2": 0.024335753172636032,
+          "3": 0.0015081263845786452,
+          "4": 1.8934695617645048e-05
+        }
+      },
+      "structure": {
+        "score": 9.7,
+        "confidence": 0.6777,
+        "probabilities": {
+          "0": 0.6861918568611145,
+          "1": 0.25321653485298157,
+          "2": 0.04853729158639908,
+          "3": 0.011780006811022758,
+          "4": 0.0002743983350228518
+        }
+      },
+      "communication": {
+        "score": 42.1,
+        "confidence": 0.3711,
+        "probabilities": {
+          "0": 0.14848516881465912,
+          "1": 0.23916511237621307,
+          "2": 0.40886878967285156,
+          "3": 0.18842515349388123,
+          "4": 0.015055742114782333
+        }
+      },
+      "q1": {
+        "score": 35.4,
+        "confidence": 0.5842,
+        "probabilities": {
+          "0": 0.040512826293706894,
+          "1": 0.5284801125526428,
+          "2": 0.40450969338417053,
+          "3": 0.025563683360815048,
+          "4": 0.0009336958755739033
+        }
+      }
+    },
+    "answer_statuses": {
+      "q1": {
+        "status": "partial",
+        "confidence": 0.4646,
+        "probabilities": {
+          "answered": 0.0914260745048523,
+          "partial": 0.5716719031333923,
+          "unanswered": 0.029198698699474335,
+          "not_asked": 0.002346926601603627,
+          "insufficient_evidence": 0.305356502532959
+        }
+      },
+      "q2": {
+        "status": "unanswered",
+        "confidence": 0.983,
+        "probabilities": {
+          "answered": 0.0014339598128572106,
+          "partial": 0.0019644752610474825,
+          "unanswered": 0.986370861530304,
+          "not_asked": 0.0017087111482396722,
+          "insufficient_evidence": 0.008521934039890766
+        }
+      },
+      "q3": {
+        "status": "unanswered",
+        "confidence": 0.9677,
+        "probabilities": {
+          "answered": 0.0040292986668646336,
+          "partial": 0.0013213760685175657,
+          "unanswered": 0.9741233587265015,
+          "not_asked": 0.014094516634941101,
+          "insufficient_evidence": 0.006431449204683304
+        }
+      },
+      "q4": {
+        "status": "not_asked",
+        "confidence": 0.9941,
+        "probabilities": {
+          "answered": 8.097749173430202e-07,
+          "partial": 2.068703543045558e-05,
+          "unanswered": 0.004638889338821173,
+          "not_asked": 0.9952740669250488,
+          "insufficient_evidence": 6.545754877151921e-05
+        }
+      }
+    },
+    "latency_ms": 699.5,
+    "error": ""
+  }
+}

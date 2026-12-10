@@ -1,0 +1,22 @@
+{
+  "session_id": "693e0bdeed624b82a677285b0e772350",
+  "created_at": "2026-12-05T02:21:00+00:00",
+  "updated_at": "2026-12-05T02:34:13+00:00",
+  "status": "completed",
+  "title": "Agent开发工程师",
+  "role_summary": "该岗位负责企业智能化能力建设、内部效率工具研发与AI系统工程化落地，重点考察后端服务开发、RAG/Agent/Prompt工程、系统性能与稳定性，以及业务理解与跨团队推动能力。候选人具备5年工作经验、3年大模型及AIGC相关经验，简历覆盖Multi-Agent、MCP、RAG优化、vLLM推理优化与AIOps，可围绕其项目经历和岗位要求进行中等难度模拟面试。",
+  "technical_question_count": 5,
+  "nontechnical_question_count": 3,
+  "difficulty": "medium",
+  "question_count": 8,
+  "turn_count": 34,
+  "started_at": "2026-12-05T02:21:31+00:00",
+  "prepared_at": "2026-12-05T02:21:21+00:00",
+  "ended_at": "2026-12-05T02:34:09+00:00",
+  "report_generated_at": "2026-12-05T02:34:13+00:00",
+  "duration_seconds": 757.6,
+  "close_reason": "client",
+  "usage": {},
+  "overall_score": 58,
+  "report_available": true
+}

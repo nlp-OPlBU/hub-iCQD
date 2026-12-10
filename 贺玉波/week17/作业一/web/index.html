@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>星野商城 · 购物对话机器人</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --panel: #ffffff;
+    --line: #e3e6eb;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --accent: #4356d6;
+    --accent-soft: #eef0ff;
+    --ok: #1f8a5b;
+    --warn: #b5731a;
+    --bad: #c2413b;
+    --radius: 8px;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 13px/1.55 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    height: 44px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  header h1 { font-size: 14px; margin: 0; font-weight: 650; letter-spacing: .2px; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  header .spacer { flex: 1; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; border: 1px solid var(--line); color: var(--muted);
+    background: #fafbfc;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+  .dot.on { background: var(--ok); }
+  .dot.off { background: var(--bad); }
+  main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 372px;
+  }
+  .chat { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+  .messages { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 78%; padding: 8px 11px; border-radius: var(--radius); white-space: pre-wrap; word-break: break-word; }
+  .msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 2px; }
+  .msg.bot { align-self: flex-start; background: var(--panel); border: 1px solid var(--line); border-bottom-left-radius: 2px; }
+  .msg.meta { align-self: flex-start; max-width: 88%; background: transparent; border: 1px dashed var(--line); color: var(--muted); font-size: 12px; padding: 6px 10px; }
+  .msg .tag { display: block; font-size: 10px; font-family: var(--mono); color: var(--muted); margin-bottom: 3px; }
+  .chips { flex: none; display: flex; gap: 6px; padding: 8px 14px 0; overflow-x: auto; }
+  .chip {
+    flex: none; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--muted); font-size: 12px; cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  form { flex: none; display: flex; gap: 8px; padding: 8px 14px 12px; }
+  textarea {
+    flex: 1; resize: none; height: 40px; padding: 9px 11px; font: inherit;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+    outline: none;
+  }
+  textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  button.primary {
+    width: 76px; border: 0; border-radius: var(--radius); background: var(--accent);
+    color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button.primary:disabled { opacity: .5; cursor: default; }
+  aside { min-height: 0; overflow-y: auto; background: #fbfbfc; padding: 10px 12px 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 9px 11px; margin-bottom: 9px; }
+  .card h2 { font-size: 11px; margin: 0 0 7px; color: var(--muted); font-weight: 650; letter-spacing: .6px; text-transform: uppercase; }
+  .verdict { display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 12px; font-weight: 650; padding: 2px 9px; border-radius: 999px; }
+  .badge.route { background: #e7f5ee; color: var(--ok); }
+  .badge.clarify { background: #fdf1df; color: var(--warn); }
+  .badge.reject { background: #fdeceb; color: var(--bad); }
+  .verdict .cat { font-size: 14px; font-weight: 650; }
+  .verdict .src { margin-left: auto; font: 11px var(--mono); color: var(--muted); }
+  .reason { margin-top: 6px; color: var(--muted); font-size: 12px; }
+  .metric { display: flex; align-items: baseline; gap: 6px; margin-bottom: 5px; }
+  .metric .value { font: 650 18px/1 var(--mono); }
+  .metric .unit { font-size: 11px; color: var(--muted); }
+  .metric .note { margin-left: auto; font: 11px var(--mono); color: var(--muted); }
+  .track { position: relative; height: 7px; background: #eef0f3; border-radius: 999px; overflow: hidden; }
+  .track > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s ease; }
+  .track.threshold::after {
+    content: ""; position: absolute; top: -2px; bottom: -2px; width: 2px;
+    background: var(--bad); opacity: .55; left: var(--mark, 50%);
+  }
+  .rows { display: flex; flex-direction: column; gap: 5px; }
+  .row { display: grid; grid-template-columns: 62px 1fr 42px; align-items: center; gap: 8px; }
+  .row .name { font-size: 12px; color: var(--muted); }
+  .row .num { font: 11px var(--mono); color: var(--muted); text-align: right; }
+  .row.top .name { color: var(--text); font-weight: 650; }
+  .row.top .track > i { background: var(--ok); }
+  .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .tools li { display: flex; align-items: center; gap: 6px; font: 11px var(--mono); color: var(--muted); }
+  .tools li b { color: var(--text); font-weight: 600; }
+  .tools .ok { color: var(--ok); }
+  .tools .fail { color: var(--bad); }
+  .kv { display: grid; grid-template-columns: 84px 1fr; gap: 3px 8px; font-size: 12px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-family: var(--mono); font-size: 11px; word-break: break-all; }
+  .empty { color: var(--muted); font-size: 12px; }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+    .chat { border-right: 0; border-bottom: 1px solid var(--line); }
+    aside { max-height: 42vh; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>星野商城 · 购物对话机器人</h1>
+  <span class="sub">jev 判类 → 四类 Agent 回复</span>
+  <span class="spacer"></span>
+  <span class="pill" id="jev-pill"><i class="dot" id="jev-dot"></i><span id="jev-text">jev 状态检测中</span></span>
+  <span class="pill" id="llm-pill"><i class="dot" id="llm-dot"></i><span id="llm-text">回复模型</span></span>
+  <button class="chip" id="reset">新会话</button>
+</header>
+
+<main>
+  <section class="chat">
+    <div class="messages" id="messages"></div>
+    <div class="chips" id="chips"></div>
+    <form id="form">
+      <textarea id="input" placeholder="问点什么，例如：磁轴键盘还有货吗 / 我的快递到哪了 / 耳机能退吗" autofocus></textarea>
+      <button class="primary" id="send" type="submit">发送</button>
+    </form>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>路由判定</h2>
+      <div class="verdict">
+        <span class="badge reject" id="badge">待输入</span>
+        <span class="cat" id="cat">—</span>
+        <span class="src" id="src">—</span>
+      </div>
+      <div class="reason" id="reason">发送一条消息后，这里显示 jev 的判定依据。</div>
+    </div>
+
+    <div class="card">
+      <h2>购物相关性</h2>
+      <div class="metric">
+        <span class="value" id="shop-value">—</span>
+        <span class="unit">P(购物)</span>
+        <span class="note" id="shop-th">阈值 —</span>
+      </div>
+      <div class="track threshold" id="shop-track"><i id="shop-bar" style="width:0"></i></div>
+    </div>
+
+    <div class="card">
+      <h2>类目概率</h2>
+      <div class="rows" id="cat-rows">
+        <div class="empty">等待 jev 返回概率分布</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Agent 与工具</h2>
+      <dl class="kv">
+        <dt>Agent</dt><dd id="agent">—</dd>
+        <dt>工具轮次</dt><dd id="rounds">—</dd>
+        <dt>端到端</dt><dd id="latency">—</dd>
+      </dl>
+      <ul class="tools" id="tools" style="margin-top:6px"></ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+const CATS = [
+  ["presale", "售前咨询"],
+  ["promotion", "优惠促销"],
+  ["payment", "支付发票"],
+  ["logistics", "物流配送"],
+  ["aftersale", "售后支持"],
+  ["returns", "退换货"],
+  ["account", "账户会员"],
+  ["complaint", "投诉建议"],
+];
+const CHIPS = [
+  "磁轴键盘还有货吗？",
+  "优惠券能和满减叠加吗",
+  "能开增值税专用发票吗",
+  "我的快递到哪了，订单号 O2026112800001",
+  "耳机左边没声音了，能保修吗",
+  "耳机签收 9 天了还能退吗",
+  "账号登录不上，收不到验证码",
+  "我要投诉昨天的客服态度",
+  "帮我写一个 Python 快速排序",
+];
+const state = { sessionId: "web-" + Date.now(), thresholds: { shop: 0.5, category: 0.55 }, busy: false };
+
+const $ = (id) => document.getElementById(id);
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function addMessage(role, text, meta) {
+  const wrap = el("div", "msg " + role);
+  if (meta) wrap.appendChild(el("div", "tag", meta));
+  wrap.appendChild(document.createTextNode(text));
+  $("messages").appendChild(wrap);
+  $("messages").scrollTop = $("messages").scrollHeight;
+}
+
+function renderChips() {
+  CHIPS.forEach((text) => {
+    const chip = el("button", "chip", text);
+    chip.type = "button";
+    chip.onclick = () => { $("input").value = text; $("input").focus(); };
+    $("chips").appendChild(chip);
+  });
+}
+
+function renderDecision(data) {
+  const d = data.decision || {};
+  const badge = $("badge");
+  const label = { route: "已路由", clarify: "需澄清", reject: "拒答" }[d.kind] || "—";
+  badge.textContent = label;
+  badge.className = "badge " + (d.kind || "reject");
+  $("cat").textContent = d.kind === "reject" ? "不回答" : (d.category_label || "—");
+  $("src").textContent = (d.source === "jev" ? "jev " : "规则兜底 ") + (d.latency_ms ? d.latency_ms + "ms" : "");
+  $("reason").textContent = d.reason || "—";
+
+  const shop = Number(d.is_shopping || 0);
+  $("shop-value").textContent = shop.toFixed(2);
+  $("shop-bar").style.width = Math.round(shop * 100) + "%";
+  $("shop-bar").style.background = shop < state.thresholds.shop ? "var(--bad)" : "var(--accent)";
+  $("shop-th").textContent = "阈值 " + state.thresholds.shop.toFixed(2);
+  $("shop-track").style.setProperty("--mark", (state.thresholds.shop * 100) + "%");
+
+  const probs = d.probabilities || {};
+  const rows = $("cat-rows");
+  rows.innerHTML = "";
+  if (!Object.keys(probs).length) {
+    rows.appendChild(el("div", "empty", d.kind === "reject" ? "判为无关，未计算类目" : "本次没有概率分布"));
+  } else {
+    CATS.forEach(([key, name]) => {
+      const value = Number(probs[key] || 0);
+      const row = el("div", "row" + (key === d.category ? " top" : ""));
+      row.appendChild(el("span", "name", name));
+      const track = el("div", "track threshold");
+      track.style.setProperty("--mark", (state.thresholds.category * 100) + "%");
+      const bar = el("i");
+      bar.style.width = Math.round(value * 100) + "%";
+      track.appendChild(bar);
+      row.appendChild(track);
+      row.appendChild(el("span", "num", (value * 100).toFixed(0) + "%"));
+      rows.appendChild(row);
+    });
+  }
+
+  $("agent").textContent = data.agent || "—";
+  $("rounds").textContent = data.rounds === undefined ? "—" : data.rounds;
+  $("latency").textContent = data.latency_ms ? data.latency_ms + " ms" : "—";
+
+  const tools = $("tools");
+  tools.innerHTML = "";
+  (data.tool_calls || []).forEach((call) => {
+    const li = el("li");
+    li.appendChild(el("b", "", call.name));
+    li.appendChild(el("span", call.ok ? "ok" : "fail", call.ok ? "ok" : "fail"));
+    const args = call.arguments && call.arguments.length > 60 ? call.arguments.slice(0, 60) + "…" : call.arguments;
+    li.appendChild(el("span", "", args || "{}"));
+    tools.appendChild(li);
+  });
+  if (!(data.tool_calls || []).length) {
+    tools.appendChild(el("li", "empty", "本回答未调用工具"));
+  }
+}
+
+async function send(text) {
+  if (state.busy || !text.trim()) return;
+  state.busy = true;
+  $("send").disabled = true;
+  addMessage("user", text.trim());
+  $("input").value = "";
+  try {
+    const resp = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text.trim(), session_id: state.sessionId }),
+    });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    const meta = `${data.decision.source === "jev" ? "jev" : "规则"} · ${data.agent || "no-agent"} · ${Math.round(data.latency_ms)}ms`;
+    addMessage("bot", data.reply, meta);
+    renderDecision(data);
+  } catch (err) {
+    addMessage("meta", "请求失败：" + err.message);
+  } finally {
+    state.busy = false;
+    $("send").disabled = false;
+    $("input").focus();
+  }
+}
+
+async function loadHealth() {
+  try {
+    const resp = await fetch("/api/health");
+    const info = await resp.json();
+    state.thresholds = info.thresholds || state.thresholds;
+    const jevOk = !!info.jev_configured;
+    $("jev-dot").className = "dot " + (jevOk ? "on" : "off");
+    $("jev-text").textContent = jevOk ? "jev " + info.jev_model : "jev 未配置（规则兜底）";
+    const llmOk = !!info.llm_configured;
+    $("llm-dot").className = "dot " + (llmOk ? "on" : "off");
+    $("llm-text").textContent = llmOk ? info.llm_model : "回复模型未配置";
+    $("shop-th").textContent = "阈值 " + state.thresholds.shop.toFixed(2);
+    $("shop-track").style.setProperty("--mark", (state.thresholds.shop * 100) + "%");
+  } catch (err) {
+    $("jev-text").textContent = "服务未连接";
+  }
+}
+
+$("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  send($("input").value);
+});
+$("input").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    send($("input").value);
+  }
+});
+$("reset").addEventListener("click", async () => {
+  await fetch("/api/reset?session_id=" + encodeURIComponent(state.sessionId), { method: "POST" });
+  state.sessionId = "web-" + Date.now();
+  $("messages").innerHTML = "";
+  greet();
+});
+
+function greet() {
+  addMessage("bot", "你好，我是星野商城的购物助手。可以问商品、物流、售后和退换货；其他问题我会回答不知道。", "welcome");
+}
+
+renderChips();
+greet();
+loadHealth();
+</script>
+</body>
+</html>

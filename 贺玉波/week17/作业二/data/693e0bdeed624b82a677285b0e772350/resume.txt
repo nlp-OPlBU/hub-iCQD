@@ -1,0 +1,64 @@
+个⼈简历 
+ 个⼈信息 
+姓名：张启航 (Simulation)
+意向岗位：资深⼤模型应⽤开发⼯程师 / AI Agent 架构师
+电话：138-xxxx-xxxx
+邮箱：qihang.zhang@email.com
+⼯作年限：5 年（3 年⼤模型及 AIGC 相关开发经验）
+博客/GitHub：github.com/sim-ai-developer
+ 核⼼技能 
+LLM 框架与协同：精通 LangChain、LangGraph、LlamaIndex，具备⽣产环境下的 Multi-Agent（多
+智能体） 任务编排与协同、Handoff（打散重组）机制设计经验。
+RAG 架构优化：深⼊理解⾼阶 RAG 体系，熟练掌握语义分块（Semantic Chunking）、混合检索
+（Hybrid Search）、重排（Reranking，如 BGE-Reranker）以及基于 VLM（视觉语⾔模型）的多模态 
+RAG 搭建。
+⼯程与协议：熟练掌握 Model Context Protocol (MCP) 规范，具备设计与开发企业级 MCP Server、将复
+杂⾼代码（High-Code）⼯作流转化为⾃动化 Agent Loop 的能⼒。
+模型调优与推理：熟悉⼤模型微调（LoRA, QLoRA），掌握 vLLM、SGLang 等⾼性能推理引擎的部署调
+优，具备 KV Cache 优化、⾃动前缀缓存（APC）等⼯程实践经验。
+传统⼤数据/⼯程：熟练使⽤ Python、Go、FastAPI，熟悉流式数据处理（Apache Flink），具备⼯业级可
+观测性（AIOps）系统及异常检测算法开发背景。
+ ⼯作经历 
+ XX 科技有限公司 | 资深 AI 算法⼯程专家 
+2024.03 - ⾄今
+⼯作职责：负责公司核⼼业务线 AIGC 与⼤模型 Agent 平台的技术架构设计、核⼼算法研发与⼯程落地。
+核⼼业绩：
+从 0 到 1 主导设计了企业级⾃主编程智能体（Autonomous Coding Agent）系统，打通了从需求分
+析、代码⽣成、到⼯作区任务隔离（Worktree Task Isolation）的全流程闭环。
+优化了内部可观测性平台的智能基线告警与 AI 诊断系统，引⼊⼤模型根因分析（Root Cause 
+Analysis）能⼒，使故障定位准确率提升 25%。
+ YY 互联⽹⼤⼚ | AI 算法⼯程师 
+2021.07 - 2024.02
+⼯作职责：负责⼯业级时序数据异常检测、⽇志监控算法开发以及可观测性（AIOps）系统的平台化建设。
+核⼼业绩：
+结合 Apache Flink 与 Python/Scala，构建了⽀撑百万级指标的实时流式数据智能告警基线。
+后期参与内部知识库的 RAG 升级改造，负责处理多模态机器⽇志与架构图的混合检索。
+ 项⽬经验 
+1. ⼯业级⾃主编程 Agent 平台（Learn Claude Code 实践落地版） 
+项⽬描述：针对企业内部研发痛点，构建⼀套基于 Multi-Agent 的⾼代码（High-Code）⾃主编程与代码重
+构 Agent 系统。
+技术栈：LangGraph, MCP (Model Context Protocol), FastAPI, Docker, vLLM
+主要职责与实现：
+采⽤ LangGraph 设计了复杂的图控流 Agent 架构，实现了基于状态机（State Machine）的⾃动报
+错重试与代码回滚机制。
+实现了基于 MCP 的⼯具链扩展，使 Agent 能够安全地在沙箱环境（Docker）中调⽤本地 Shell、Git 
+Worktree 进⾏任务隔离开发。
+针对代码补全的⻓上下⽂需求，通过 vLLM 部署 DeepSeek/Claude 等模型，并调优⾃动前缀缓存
+（APC）和批处理策略，使⻓⽂本推理延迟降低 40%。
+2. 企业级轻量化混合可观测性 RAG 系统 (smallRAG & ChatBI) 
+项⽬描述：为企业运维和管理层打造的“⼤模型数据分析+⽂档可观测”双向系统，⽀持通过⾃然语⾔查询指
+标（Text-to-SQL/Text-to-Flink）并检索海量运维⼿册。
+技术栈：Elasticsearch, Milvus, BGE-M3, LlamaIndex, OpenAI Agents SDK
+主要职责与实现：
+设计了两阶段 RAG 架构：⼀阶段采⽤基于布局分析的多模态切⽚（PDF/图表），⼆阶段引⼊语义分
+块（Semantic Chunking）和混合检索（词法 + 向量），Top-5 检索召回率由 72% 提升⾄ 91%。
+开发了 ChatBI 模块，基于 OpenAI Agents SDK 实现动态⼯具路由（Routing）与 Handoff 机制，
+⽆缝切换“⽂档检索”与“数据库 SQL 查询”任务。
+ 教育背景 
+XX ⼤学 | 计算机科学与技术 | 硕⼠ | 2018.09 - 2021.06
+研究⽅向：⾃然语⾔处理（NLP） / 数据挖掘
+ 赛事与荣誉 
+第四届世界⼈⼯智能⼤会（WAIC）相关算法赛 | 古籍/⽂字识别赛道 | Top 10 / 优胜奖 (2026.04)
+⽅案亮点：设计了⼀种 Few-shot 跨域迁移学习 OCR ⽅案，结合⼤模型视觉编码器（VLM）成功解
+决极稀缺样本下的⽂字推理难题。
+Kaggle ⼤模型推理/复杂推理挑战赛 | Silver Medal (2025)

@@ -1,0 +1,1 @@
+岗位聚焦千问办公 Web 端 AI Agent 产品功能建设，要求具备 React/TypeScript 复杂 Web 应用开发能力，能够实现流式输出、任务进度、工具调用、多轮交互、结果展示及文档/表格/PPT/网页/图片等办公内容预览编辑交付，并关注性能、稳定性与跨团队协作。候选人简历中后端与 Agent 工程经历较强，包含 LangGraph、MCP、RAG 检索、FastAPI/Pydantic、Docker Compose 及性能治理项目，可用于校准 AI Agent 场景理解与工程实践深度；面试需重点核实其前端工程能力、复杂交互设计能力及真实项目贡献。

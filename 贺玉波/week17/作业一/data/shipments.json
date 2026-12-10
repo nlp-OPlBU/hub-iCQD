@@ -1,0 +1,34 @@
+[
+  {
+    "tracking_no": "SF1234567890",
+    "carrier": "顺丰速运",
+    "status": "运输中",
+    "events": [
+      {"days_ago": 9, "status": "已揽收", "location": "深圳南山集散点"},
+      {"days_ago": 8, "status": "已发出，下一站北京转运中心", "location": "深圳"},
+      {"days_ago": 2, "status": "到达北京转运中心", "location": "北京"},
+      {"days_ago": 0, "status": "派送中，预计今日送达", "location": "北京海淀"}
+    ]
+  },
+  {
+    "tracking_no": "YT9988776655",
+    "carrier": "圆通速递",
+    "status": "已签收",
+    "events": [
+      {"days_ago": 14, "status": "已揽收", "location": "东莞分拨中心"},
+      {"days_ago": 12, "status": "运输中", "location": "广州转运中心"},
+      {"days_ago": 10, "status": "到达北京海淀网点", "location": "北京海淀"},
+      {"days_ago": 9, "status": "已签收，本人收件", "location": "北京海淀"}
+    ]
+  },
+  {
+    "tracking_no": "JD5566778899",
+    "carrier": "京东物流",
+    "status": "已签收",
+    "events": [
+      {"days_ago": 6, "status": "已揽收", "location": "北京亦庄仓"},
+      {"days_ago": 4, "status": "到达北京海淀营业部", "location": "北京海淀"},
+      {"days_ago": 3, "status": "已签收，前台代收", "location": "北京海淀"}
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "promotion_id": "PR1",
+    "name": "键盘品类满减",
+    "scope": "P1001 / P1002",
+    "rule": "单笔满 300 元减 30 元，可与店铺券叠加",
+    "stackable": true,
+    "discount": {"type": "threshold", "threshold": 300, "off": 30},
+    "ends_at": "2026-12-31"
+  },
+  {
+    "promotion_id": "PR2",
+    "name": "耳机品类券",
+    "scope": "P1003",
+    "rule": "满 800 元减 100 元，限领 1 张",
+    "stackable": false,
+    "discount": {"type": "threshold", "threshold": 800, "off": 100},
+    "ends_at": "2026-12-15"
+  },
+  {
+    "promotion_id": "PR3",
+    "name": "学生认证 95 折",
+    "scope": "全场",
+    "rule": "需完成学生认证，折扣不与品类满减叠加",
+    "stackable": false,
+    "discount": {"type": "percent", "percent": 95},
+    "ends_at": "长期有效"
+  },
+  {
+    "promotion_id": "PR4",
+    "name": "显示器以旧换新",
+    "scope": "P1005",
+    "rule": "旧显示器回收后额外补贴 100 元，需在线估价",
+    "stackable": true,
+    "discount": {"type": "trade_in", "off": 100},
+    "ends_at": "2026-12-20"
+  }
+]
