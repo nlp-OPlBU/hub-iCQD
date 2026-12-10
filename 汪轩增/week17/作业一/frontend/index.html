@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>购物客服机器人</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-avatar" aria-hidden="true">🛍️</span>
+        <div class="brand-text">
+          <h1>购物客服机器人</h1>
+          <p>Jev 意图识别 · 售前 / 售后 / 物流 / 退换货</p>
+        </div>
+      </div>
+      <button id="reset-btn" class="ghost-btn" type="button">清空对话</button>
+    </header>
+
+    <section id="chat-window" class="chat-window" aria-live="polite">
+      <div class="message bot">
+        <div class="bubble">
+          你好！我是购物客服助手，可以解答售前、售后、物流和退换货问题。
+          与购物无关的问题我会回答“不知道”。
+        </div>
+      </div>
+    </section>
+
+    <form id="chat-form" class="composer">
+      <textarea
+        id="message-input"
+        rows="1"
+        maxlength="1000"
+        placeholder="请输入购物相关问题，例如：这件衣服有 XL 码吗？"
+        autocomplete="off"
+      ></textarea>
+      <button id="send-btn" class="send-btn" type="submit">发送</button>
+    </form>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
