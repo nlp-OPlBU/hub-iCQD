@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jev 购物助手</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">购</div>
+        <div>
+          <h1>Jev 购物助手</h1>
+          <p>售前 · 售后 · 物流 · 退换货</p>
+        </div>
+      </div>
+      <div class="status" id="status">
+        <span class="dot"></span>
+        <span id="status-text">检查服务状态…</span>
+      </div>
+    </header>
+
+    <main class="chat" id="chat" aria-live="polite">
+      <div class="message assistant">
+        <div class="bubble">
+          你好，我是购物助手。你可以问我商品咨询、售后维修、物流进度或退换货问题。
+          与购物无关的问题，我只会回答“不知道”。
+        </div>
+      </div>
+    </main>
+
+    <div class="examples" id="examples">
+      <button type="button" data-text="这个手机支持 5G 吗？">售前咨询</button>
+      <button type="button" data-text="屏幕坏了还能保修吗？">售后支持</button>
+      <button type="button" data-text="我的快递到哪了？">物流查询</button>
+      <button type="button" data-text="收到货不合适怎么退？">退换货</button>
+      <button type="button" data-text="今天天气怎么样？">非购物试试</button>
+    </div>
+
+    <form class="composer" id="composer">
+      <input
+        id="input"
+        type="text"
+        maxlength="4000"
+        placeholder="输入你的问题…"
+        autocomplete="off"
+        autofocus
+      >
+      <button type="submit" id="send">发送</button>
+    </form>
+
+    <footer class="footer">
+      Jev 负责意图分类，Qwen 负责生成回复 · 不会编造订单或物流状态
+    </footer>
+  </div>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const form = document.getElementById("composer");
+    const input = document.getElementById("input");
+    const sendButton = document.getElementById("send");
+    const examples = document.getElementById("examples");
+
+    function addMessage(role, text, meta) {
+      const wrap = document.createElement("div");
+      wrap.className = `message ${role}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+
+      if (meta) {
+        const tag = document.createElement("div");
+        tag.className = "meta";
+        tag.textContent = meta;
+        wrap.appendChild(tag);
+      }
+
+      chat.appendChild(wrap);
+      chat.scrollTop = chat.scrollHeight;
+      return wrap;
+    }
+
+    function setBusy(busy) {
+      input.disabled = busy;
+      sendButton.disabled = busy;
+      sendButton.textContent = busy ? "思考中…" : "发送";
+    }
+
+    async function send(text) {
+      addMessage("user", text);
+      const pending = addMessage("assistant", "正在判断意图…");
+      pending.querySelector(".bubble").classList.add("pending");
+      setBusy(true);
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text }),
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.detail || `请求失败（HTTP ${response.status}）`);
+        }
+
+        pending.remove();
+        let meta;
+        if (data.is_shopping) {
+          const confidence = Math.round((data.confidence || 0) * 100);
+          meta = `${data.category_label} · ${data.agent} · 置信度 ${confidence}%`;
+        } else {
+          meta = `非购物 · 购物概率 ${Math.round(data.shopping_probability * 100)}%`;
+        }
+        addMessage("assistant", data.reply, meta);
+      } catch (error) {
+        pending.remove();
+        addMessage("assistant", `出错了：${error.message}`);
+      } finally {
+        setBusy(false);
+        input.focus();
+      }
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      send(text);
+    });
+
+    examples.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-text]");
+      if (!button) return;
+      send(button.dataset.text);
+    });
+
+    fetch("/api/health")
+      .then((response) => response.json())
+      .then((data) => {
+        const text = document.getElementById("status-text");
+        const status = document.getElementById("status");
+        if (data.configured) {
+          text.textContent = `${data.jev_model} · ${data.qwen_model}`;
+          status.classList.add("ok");
+        } else {
+          text.textContent = "未配置 API Key";
+          status.classList.add("warn");
+        }
+      })
+      .catch(() => {
+        document.getElementById("status-text").textContent = "服务未连接";
+      });
+  </script>
+</body>
+</html>
