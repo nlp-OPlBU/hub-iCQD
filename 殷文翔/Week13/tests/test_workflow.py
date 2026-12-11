@@ -101,7 +101,7 @@ def prompt(mock, index=-1):
 def test_success_normalizes_sql_and_preserves_output(workflow, agents):
     """确认代码围栏和分号被规范化，且最终 JSON 字段与迁移前的契约一致。"""
     agents.sql_generator_agent.return_value = response(SQLDraft(sql=f"```sql\n{VALID_SQL};\n```"))
-    assert isinstance(workflow.graph, CompiledStateGraph)
+    assert isinstance(workflow.builder, CompiledStateGraph)
     result = run(workflow, f"  {QUESTION}  ")
     assert json.loads(result.model_dump_json()) == {
         "question": QUESTION, "answer": "共三首歌曲。", "sql": VALID_SQL,
@@ -324,7 +324,7 @@ def test_stream_exposes_repair_route_and_preserves_history_snapshots(workflow, a
 
     async def collect():
         """updates 模式每次提供本节点更新的字段，适合检查路由与状态变化。"""
-        return [update async for update in workflow.graph.astream(
+        return [update async for update in workflow.builder.astream(
             {"question": QUESTION}, stream_mode="updates"
         )]
 
