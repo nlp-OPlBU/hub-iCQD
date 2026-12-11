@@ -257,14 +257,14 @@ if __name__ == "__main__":
 
 ```python
 workflow = SQLAgentWorkflow()
-print(workflow.graph.get_graph().draw_mermaid())
+print(workflow.builder.get_graph().draw_mermaid())
 ```
 
 需要观察每个节点的更新时，可在异步函数中使用：
 
 ```python
-async for update in workflow.graph.astream(
-    {"question": "销售额最高的 5 个国家是哪些？"}, stream_mode="updates"
+async for update in workflow.builder.astream(
+        {"question": "销售额最高的 5 个国家是哪些？"}, stream_mode="updates"
 ):
     print(update)
 ```

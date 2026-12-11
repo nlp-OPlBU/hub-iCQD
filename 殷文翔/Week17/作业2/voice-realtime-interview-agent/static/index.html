@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模拟面试机器人</title>
+  <link rel="stylesheet" href="style.css?v=20261210-p1">
+
+</head>
+<body>
+<main class="app">
+
+  <!-- 左侧：面试准备与岗位、简历配置。 -->
+  <section class="panel settings">
+    <div class="title-row">
+      <div>
+        <h1 id="settingsHeading">面试准备</h1>
+        <p id="settingsSubtitle">根据岗位资料和简历，生成专属面试题</p>
+      </div>
+      <div class="title-actions">
+        <button id="historyBtn" class="history-open-btn" type="button">历史记录</button>
+        <span id="status" class="status">未连接</span>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="功能模式">
+      <button id="modeInterviewBtn" class="mode-switch-btn is-active" type="button" role="tab" aria-selected="true" data-mode="interview">模拟面试</button>
+      <button id="modeCoachingBtn" class="mode-switch-btn" type="button" role="tab" aria-selected="false" data-mode="coaching">技巧辅导</button>
+    </div>
+
+    <section id="coachingConfig" class="coaching-config" hidden>
+      <div class="config-heading"><strong>选择学习方向</strong><small>技术面与非技术面分开带教</small></div>
+      <div class="coaching-track-grid" role="radiogroup" aria-label="面试技巧方向">
+        <button id="trackTechnicalBtn" class="coaching-track-card is-active" type="button" role="radio" aria-checked="true" data-track="technical">
+          <div class="coaching-track-head">
+            <strong>技术面技巧</strong>
+            <span class="coaching-track-tag">技术专项</span>
+          </div>
+          <p>项目深挖与架构取舍、八股底层原理、算法破题沟通、系统设计与卡壳救场。</p>
+        </button>
+        <button id="trackNonTechnicalBtn" class="coaching-track-card" type="button" role="radio" aria-checked="false" data-track="non_technical">
+          <div class="coaching-track-head">
+            <strong>非技术面技巧</strong>
+            <span class="coaching-track-tag">综合 / HR</span>
+          </div>
+          <p>黄金自我介绍、STAR 行为故事、缺点冲突高情商应答、求职动机与谈薪反问。</p>
+        </button>
+      </div>
+      <div id="coachingReviewBanner" class="coaching-review-banner" hidden>
+        <div class="coaching-review-banner-head">
+          <strong id="coachingReviewTitle">已关联模拟面试复盘</strong>
+          <button id="clearCoachingReviewBtn" type="button" class="link-btn">解除关联</button>
+        </div>
+        <p id="coachingReviewSummary" class="coaching-review-summary"></p>
+      </div>
+      <button id="coachingContextToggle" class="coaching-context-toggle" type="button" aria-expanded="false">
+        <span class="coaching-context-copy">
+          <strong>结合岗位与简历（可选）</strong>
+          <small id="coachingContextSummary">未附带 · 将进行通用面试技巧辅导</small>
+        </span>
+        <span id="coachingContextChevron" class="coaching-context-chevron" aria-hidden="true">▾</span>
+      </button>
+      <p id="coachingImageNote" class="field-note coaching-image-note" hidden>提示：技巧辅导语音模式会直接读取岗位文字与 TXT/MD/DOCX/PDF 简历，纯图片材料暂不带入语音上下文。</p>
+    </section>
+
+    <div id="contextFields" class="context-fields">
+    <label>
+      <span class="label-row">岗位名称 <em class="optional-tag" hidden>可选</em></span>
+      <input id="title" placeholder="例如：高级产品经理">
+    </label>
+
+    <label for="jobDescription">
+      <span class="label-row">岗位信息 <small>可粘贴文字，也可上传岗位文件或截图</small></span>
+      <textarea id="jobDescription" rows="5" placeholder="粘贴岗位职责、任职要求和团队背景"></textarea>
+    </label>
+    <div class="upload-field">
+      <input id="jobInfoFiles" class="file-input-hidden" type="file"
+        accept=".txt,.md,.text,image/png,image/jpeg,image/webp" multiple tabindex="-1">
+      <label id="jobInfoDropzone" class="upload-dropzone" for="jobInfoFiles" tabindex="0" role="button"
+        aria-describedby="jobInfoFileNote">
+        <span class="upload-dropzone-icon" aria-hidden="true">↑</span>
+        <span class="upload-dropzone-copy">
+          <strong>拖拽岗位文件或截图到这里</strong>
+          <small>也可以点击选择文件</small>
+        </span>
+      </label>
+      <small id="jobInfoFileNote" class="field-note">支持 TXT、MD、TEXT 和 PNG、JPG、WebP；截图最多 4 张，单张不超过 8 MB、合计不超过 10 MB。</small>
+      <div id="jobScreenshotList" class="upload-previews" aria-live="polite"></div>
+    </div>
+
+    <div class="upload-field resume-upload-field">
+      <label class="upload-field-label" for="resumeFile">
+        <span class="label-row">候选人简历 <small id="resumeFieldHint">仅支持文件上传</small></span>
+      </label>
+      <input id="resumeFile" class="file-input-hidden" type="file" accept=".txt,.md,.text,.docx,.pdf,image/png,image/jpeg,image/webp" multiple tabindex="-1">
+      <label id="resumeDropzone" class="upload-dropzone resume-dropzone" for="resumeFile" tabindex="0" role="button"
+        aria-describedby="resumeFileNote">
+        <span class="upload-dropzone-icon" aria-hidden="true">↑</span>
+        <span class="upload-dropzone-copy">
+          <strong>拖拽简历文件或图片到这里</strong>
+          <small>也可以点击选择文件</small>
+        </span>
+      </label>
+      <small id="resumeFileNote" class="field-note">支持 TXT、MD、TEXT、DOCX、PDF，或最多 4 张 PNG、JPG、WebP 简历图片；单个文件不超过 8 MB，图片合计不超过 10 MB。</small>
+      <div id="resumeFileSelection" class="selected-file" aria-live="polite" hidden>
+        <span class="selected-file-name" id="resumeFileName"></span>
+        <button id="removeResumeFile" class="remove-file-btn" type="button">移除</button>
+      </div>
+    </div>
+    </div>
+
+    <div id="interviewConfig" class="interview-config">
+      <div class="config-heading"><strong>面试配置</strong><small>设置题量与整体难度</small></div>
+      <div class="question-count-grid">
+        <label><span>技术面试题</span><input id="technicalQuestionCount" type="number" min="0" max="10" step="1" value="5"></label>
+        <label><span>非技术面试题</span><input id="nontechnicalQuestionCount" type="number" min="0" max="10" step="1" value="3"></label>
+      </div>
+      <label class="difficulty-field">
+        <span>面试难度</span>
+        <select id="difficulty">
+          <option value="easy">基础</option>
+          <option value="medium" selected>中等</option>
+          <option value="hard">进阶</option>
+        </select>
+      </label>
+      <label class="live-eval-toggle">
+        <input id="liveEvalEnabled" type="checkbox" checked>
+        <span><strong>面试中实时评估</strong><small>每轮问答或 1 分钟自动刷新 JEV 状态与五维趋势</small></span>
+      </label>
+    </div>
+
+    <p id="prepStatus" class="prep-status" aria-live="polite">提供岗位文字或截图，并上传简历文件或图片后，点击“开始模拟面试”。</p>
+
+    <div class="plan-section" hidden>
+      <div class="plan-section-head"><strong>面试题与回答要点</strong><span>可编辑</span></div>
+      <div id="questionsList"></div>
+    </div>
+
+    <label hidden>
+      <span>评价标准（可按需调整）</span>
+      <textarea id="evaluationCriteria" rows="3">岗位匹配度、专业能力、项目事实证据、回答结构与表达清晰度</textarea>
+    </label>
+
+    <div class="actions">
+      <button id="connectBtn" type="button">开始模拟面试</button>
+      <button id="closeBtn" type="button" class="secondary-btn" disabled>结束面试</button>
+    </div>
+
+    <p id="recordHint" class="record-hint"></p>
+  </section>
+
+  <!-- 中间：尚未开始通话时显示的入口页。 -->
+  <section id="callHero" class="call-hero">
+    <div class="call-hero-bg" aria-hidden="true"></div>
+    <div class="call-hero-content">
+      <div class="call-visual" aria-hidden="true">
+        <div class="call-orbit call-orbit-aura"></div>
+        <div class="call-orbit call-orbit-one"></div>
+        <div class="call-orbit call-orbit-two"></div>
+        <div class="call-orbit call-orbit-scan"></div>
+        <div class="call-bars">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="call-avatar">
+          <div class="call-avatar-glow"></div>
+          <div class="call-avatar-face">
+            <video src="assets/zhayanv2.mp4" autoplay muted loop playsinline></video>
+          </div>
+        </div>
+      </div>
+      <div class="call-copy">
+        <p id="heroCallState" class="call-state">未连接</p>
+        <h2 id="heroTitle">智能<span>AI</span>模拟面试</h2>
+        <p id="heroSubtitle" class="call-subtitle">根据岗位与简历定制问题，用语音练习回答，并获得有证据的面试反馈。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 中间：通话中的实时对话与麦克风控制。 -->
+  <section id="callPage" class="call-page" hidden>
+    <div class="call-shell">
+      <div class="call-profile">
+        <div class="call-profile-visual">
+          <div class="call-profile-avatar">
+            <video src="assets/zhayanv2.mp4" autoplay muted loop playsinline></video>
+          </div>
+          <div class="call-bubble">
+            <strong id="callStateBubble">连接中</strong>
+            <span class="call-bubble-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <h1 id="callProfileTitle">模拟面试官</h1>
+        <p id="callDuration" class="call-duration" data-status="通话中" aria-label="00:00，通话中">00:00</p>
+      </div>
+
+      <div class="call-qa-panel">
+        <div class="panel-head call-live-head">
+          <h2 id="callTranscriptTitle">面试记录</h2>
+          <button id="clearMessagesBtn" type="button" class="link-btn">清空</button>
+        </div>
+        <div id="messages" class="messages"></div>
+        <form id="callTextForm" class="call-text-composer">
+          <textarea id="callTextInput" rows="2" placeholder="可补充代码片段、SQL、英文术语或纠正识别（Ctrl+Enter 发送）" disabled></textarea>
+          <button id="callTextSendBtn" type="submit" disabled>发送</button>
+        </form>
+      </div>
+
+      <div class="call-controls">
+        <button id="recordBtn" class="call-control-btn mic-on" type="button" disabled aria-label="关闭麦克风" title="关闭麦克风">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Z"/>
+            <path d="M19 11a7 7 0 0 1-14 0"/>
+            <path d="M12 18v4"/><path d="M8 22h8"/>
+            <path class="mic-off-slash" d="M4 20 20 4"/>
+          </svg>
+        </button>
+        <button id="forceCommitBtn" class="call-control-btn commit" type="button" disabled aria-label="强制判停" title="模型迟迟不回复时点此">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v7l4 2"/>
+            <path d="M5.6 5.6a9 9 0 1 1-1.7 10.1"/>
+            <path d="M3 5v5h5"/>
+          </svg>
+        </button>
+        <button id="callCloseBtn" class="call-control-btn hangup" type="button" aria-label="结束通话" title="结束通话">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v10"/>
+            <path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>
+          </svg>
+        </button>
+      </div>
+      <p class="force-commit-tip">模型迟迟不回复时，点中间按钮强制判停</p>
+      <div class="meter call-meter"><span id="meterFill2"></span></div>
+    </div>
+  </section>
+
+  <!-- 右侧：通话状态与面试结束后的评价报告 / 技巧辅导引导。 -->
+  <section class="panel side evaluation-panel">
+    <div class="panel-head evaluation-head">
+      <div><h2 id="sidePanelTitle">面试评价</h2><p id="evaluationStatus">等待面试开始</p></div>
+      <span id="sidePanelBadge" class="evaluation-badge">JEV · 建议</span>
+    </div>
+    <div id="evaluationContent" class="evaluation-content">
+      <div class="evaluation-empty"><span class="evaluation-empty-icon">✦</span><strong>面试结束后生成评分与建议</strong><p>将先由 JEV 逐题判断状态并客观打分，再由 AI 面试教练生成针对性复盘与口述示范。</p></div>
+    </div>
+    <details class="technical-log">
+      <summary>技术事件</summary>
+      <div class="technical-log-head"><span>事件日志</span><button id="clearEventsBtn" type="button" class="link-btn">清空</button></div>
+      <pre id="events"></pre>
+    </details>
+  </section>
+
+</main>
+
+<div id="errorToast" class="error-toast" role="alertdialog" hidden>
+  <div class="error-dialog">
+    <div class="error-dialog-head">
+      <strong id="errorToastTitle">错误</strong>
+      <button id="errorToastCloseBtn" type="button">×</button>
+    </div>
+    <p id="errorToastMessage"></p>
+  </div>
+</div>
+
+<div id="historyModal" class="history-modal" hidden>
+  <section class="history-dialog" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <header class="history-dialog-head">
+      <div><h2 id="historyTitle">历史记录</h2><p>本地保存的模拟面试与技巧辅导记录</p></div>
+      <div class="history-dialog-actions">
+        <button id="historyRefreshBtn" class="secondary-btn" type="button">刷新</button>
+        <button id="historyCloseBtn" class="history-close-btn" type="button" aria-label="关闭历史记录">×</button>
+      </div>
+    </header>
+    <div class="history-layout">
+      <nav id="historyList" class="history-list" aria-label="面试历史列表"></nav>
+      <article id="historyDetail" class="history-detail"><p class="history-placeholder">选择一场面试查看详细记录。</p></article>
+    </div>
+  </section>
+</div>
+
+<script src="js/dom.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/call-state.js"></script>
+<script src="js/report.js?v=20261210-p1"></script>
+<script src="js/history.js?v=20261210-p1"></script>
+<script src="js/app.js?v=20261210-p1"></script>
+</body>
+</html>
